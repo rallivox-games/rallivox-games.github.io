@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion Instructions — Rallivox Games</title>
+  <meta name="theme-color" content="#0b0e11" />
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --surface: #12171d;
+      --ink: #f3f3ef;
+      --muted: #98a2ae;
+      --dim: #66717e;
+      --line: rgba(243, 243, 239, 0.12);
+      --line-strong: rgba(243, 243, 239, 0.24);
+      --court: #10a372;
+      --brass: #e2b54a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 40% at 80% 0%, rgba(16, 163, 114, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 14, 17, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 68px;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .wordmark-mark {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      position: relative;
+      border: 2px solid var(--ink);
+    }
+    .wordmark-mark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--court);
+      transform: translateX(-50%);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--court); }
+    main {
+      padding: 46px 0 64px;
+    }
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 36px 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--court);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--court);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .meta {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      color: #d6dbe2;
+      font-size: 0.96rem;
+    }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 7px; }
+    a { color: var(--court); text-decoration: none; border-bottom: 1px solid rgba(16, 163, 114, 0.35); }
+    a:hover { color: var(--ink); border-color: var(--ink); }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(243, 243, 239, 0.08);
+      padding: 2px 6px;
+      color: var(--ink);
+    }
+    .callout {
+      background: rgba(226, 181, 74, 0.08);
+      border-left: 3px solid var(--brass);
+      padding: 14px 16px;
+      margin: 18px 0;
+      color: #eae6d8;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 38px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+    footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { border-bottom: none; color: var(--muted); }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .doc { padding: 24px 18px; }
+      main { padding: 28px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="wordmark" href="./index.html" style="border:none;">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>Rallivox Games</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" style="border:none;">Home</a>
+        <a href="./privacy-policy.html" style="border:none;">Privacy</a>
+        <a href="./data-deletion.html" class="active" style="border:none;">Data Deletion</a>
+        <a href="./terms.html" style="border:none;">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <div class="eyebrow">Player Data Controls</div>
+<h1>User Data Deletion Instructions</h1>
+      <div class="meta">App: <strong>RALLIVOX: 3D Badminton</strong> · Developer: <strong>Rallivox Games</strong> · Last Updated: December 23, 2026</div>
+      <p>
+        You have full control over your account and game data. Follow the steps below to permanently delete
+        your <strong>RALLIVOX: 3D Badminton</strong> account, profile link, and cloud save data.
+      </p>
+
+      <div class="callout">
+        <strong>What gets deleted:</strong> Your Firebase authentication link, synced cloud save progress
+        (coins, gems, unlocked rackets/gear, match stats), and cached Facebook profile name/avatar.
+        Deletion is permanent and cannot be undone.
+      </div>
+
+      <h2>Option 1: Request Permanent Account &amp; Cloud Data Deletion</h2>
+      <ol>
+        <li>Send an email to <a href="mailto:contact.rallivoxgames@gmail.com?subject=RALLIVOX%20Account%20%26%20Data%20Deletion%20Request">contact.rallivoxgames@gmail.com</a> with the subject line: <strong>RALLIVOX Account &amp; Data Deletion Request</strong>.</li>
+        <li>Include your <strong>Player ID</strong> (shown in the game's Inbox / Support panel) and the email address associated with your Facebook sign-in so we can verify ownership.</li>
+        <li>We will confirm and permanently delete your authentication record and cloud save data within <strong>7 business days</strong> (and no later than 30 days).</li>
+      </ol>
+
+      <h2>Option 2: Disconnect Facebook Login Immediately</h2>
+      <ol>
+        <li>Open your Facebook account and go to <strong>Settings &amp; Privacy → Settings</strong>.</li>
+        <li>Select <strong>Apps and Websites</strong> (or <em>Security and Login → Apps and Websites</em>).</li>
+        <li>Find <strong>RALLIVOX: 3D Badminton</strong> and click <strong>Remove</strong>.</li>
+      </ol>
+
+      <h2>Option 3: Delete Local Device Data (Guest Mode)</h2>
+      <ul>
+        <li><strong>Android:</strong> Go to <em>Settings → Apps → RALLIVOX: 3D Badminton → Storage → Clear Storage</em> (or uninstall the app).</li>
+        <li><strong>Web Browser:</strong> Clear site data / local storage for the game's domain in your browser settings.</li>
+      </ul>
+
+      <h2>Need Help?</h2>
+      <p>
+        Contact <a href="mailto:contact.rallivoxgames@gmail.com">contact.rallivoxgames@gmail.com</a> anytime if you have questions about your data.
+      </p>
+    </article>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 RALLIVOX GAMES. ALL RIGHTS RESERVED.</div>
+    <nav aria-label="Footer navigation">
+      <a href="./index.html">Home</a>
+      <a href="./privacy-policy.html">Privacy</a>
+      <a href="./data-deletion.html">Data Deletion</a>
+      <a href="./terms.html">Terms</a>
+      <a href="mailto:contact.rallivoxgames@gmail.com">contact.rallivoxgames@gmail.com</a>
+    </nav>
+  </footer>
+</body>
+</html>

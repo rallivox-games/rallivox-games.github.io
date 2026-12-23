@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rallivox Games — Independent 3D Sports Game Studio</title>
+  <meta name="description" content="Rallivox Games is an independent game studio crafting responsive 3D mobile and web sports games, led by flagship title RALLIVOX: 3D Badminton." />
+  <meta name="theme-color" content="#0b0e11" />
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --surface: #12171d;
+      --surface-2: #182028;
+      --ink: #f3f3ef;
+      --muted: #98a2ae;
+      --dim: #66717e;
+      --line: rgba(243, 243, 239, 0.12);
+      --line-strong: rgba(243, 243, 239, 0.24);
+      --court: #10a372;
+      --court-deep: #0b6e4e;
+      --brass: #e2b54a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Subtle court-line background texture on top fold only */
+    .top-surface {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 28%, rgba(16, 163, 114, 0.14), transparent 65%),
+        linear-gradient(180deg, #0d1217 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 14, 17, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 68px;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .wordmark-mark {
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+      position: relative;
+      border: 2px solid var(--ink);
+    }
+    .wordmark-mark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--court);
+      transform: translateX(-50%);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 74px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--court);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--court);
+      display: inline-block;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.5rem, 5.4vw, 4.3rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      max-width: 680px;
+    }
+    h1 span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 520px;
+      margin: 0 0 32px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-solid {
+      background: var(--ink);
+      color: #0b0e11;
+      border-color: var(--ink);
+    }
+    .btn-solid:hover {
+      background: var(--court);
+      border-color: var(--court);
+      color: #04130d;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink);
+    }
+
+    /* Interactive 3D Flagship Poster */
+    .poster-stage {
+      perspective: 1200px;
+    }
+    .poster {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      background:
+        linear-gradient(180deg, #0d1614 0%, #092119 100%);
+      border: 1px solid var(--line-strong);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transform: rotateX(4deg) rotateY(-6deg);
+      transition: transform 0.2s ease-out, border-color 0.2s ease;
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+    }
+    .poster:hover {
+      border-color: rgba(16, 163, 114, 0.65);
+    }
+    .poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: rgba(243, 243, 239, 0.72);
+      transform: translateZ(36px);
+    }
+    .poster-tag {
+      color: var(--brass);
+    }
+    .court-visual {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+    }
+    .iso-court {
+      width: 240px;
+      height: 300px;
+      background: var(--court-deep);
+      border: 3px solid rgba(243, 243, 239, 0.92);
+      transform: rotateX(58deg) rotateZ(-28deg) translateY(20px);
+      position: relative;
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.5);
+    }
+    .iso-court::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 2px solid rgba(243, 243, 239, 0.85);
+    }
+    .iso-court::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 3px;
+      background: #f3f3ef;
+    }
+    .court-net {
+      position: absolute;
+      width: 170px;
+      height: 2px;
+      background: var(--brass);
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(46px) rotateZ(-28deg);
+      box-shadow: 0 0 18px rgba(226, 181, 74, 0.55);
+    }
+    .shuttle-crest {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      width: 82px;
+      height: 82px;
+      transform: translate(-50%, -50%) translateZ(78px);
+      animation: shuttleFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes shuttleFloat {
+      0%, 100% { transform: translate(-50%, -52%) translateZ(78px) rotate(-18deg); }
+      50% { transform: translate(-50%, -64%) translateZ(94px) rotate(-6deg); }
+    }
+    .poster-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-top: 1px solid rgba(243, 243, 239, 0.16);
+      padding-top: 14px;
+      transform: translateZ(36px);
+    }
+    .poster-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .poster-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .poster-index {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      color: var(--court);
+      font-weight: 700;
+    }
+    .poster-caption {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* Sections */
+    section.band {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 6px 0 0;
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* Flagship Release Row */
+    .release-row {
+      display: grid;
+      grid-template-columns: 72px 1.2fr 0.8fr;
+      gap: 28px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .release-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .rel-num {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--court);
+      padding-top: 6px;
+    }
+    .rel-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .rel-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+    .rel-desc {
+      margin: 0;
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.97rem;
+    }
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(243, 243, 239, 0.06);
+      font-size: 0.86rem;
+    }
+    .spec-list li span:first-child { color: var(--dim); font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; }
+    .spec-list li span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+
+    /* Studio Principles */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-top: 12px;
+    }
+    .principle {
+      border-top: 2px solid var(--line-strong);
+      padding-top: 18px;
+    }
+    .principle strong {
+      display: block;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Legal & Live Feed Index Table */
+    .link-index {
+      border-top: 1px solid var(--line);
+    }
+    .link-item {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      transition: padding-left 0.16s ease, border-color 0.16s ease;
+    }
+    .link-item:hover {
+      padding-left: 10px;
+      border-bottom-color: var(--court);
+    }
+    .link-item strong {
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .link-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .link-arrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--court);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Contact / Footer */
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 60px 0 48px;
+    }
+    .contact-row h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 6px;
+    }
+    .contact-mail {
+      font-family: var(--mono);
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--court);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(16, 163, 114, 0.45);
+      padding-bottom: 3px;
+    }
+    .contact-mail:hover { border-color: var(--ink); color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+    footer nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    footer a { text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 44px 0 52px;
+        gap: 36px;
+      }
+      .poster { aspect-ratio: 4 / 3.6; transform: none; }
+      .poster-caption { text-align: left; }
+      .release-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .spec-list { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+      .principles { grid-template-columns: 1fr; gap: 24px; }
+      .link-item { grid-template-columns: 1fr auto; gap: 6px 14px; }
+      .link-item span { grid-column: 1 / -1; order: 3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shuttle-crest { animation: none; }
+      .poster, .btn, .link-item { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="wordmark" href="./index.html">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>Rallivox Games</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#games">Games</a>
+        <a href="#studio">Studio</a>
+        <a href="#resources">Policies</a>
+        <a href="mailto:contact.rallivoxgames@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="top-surface">
+    <main class="container">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Independent Game Studio</div>
+          <h1>Real-time sports games. <span>Built with precision.</span></h1>
+          <p class="hero-copy">
+            <strong>Rallivox Games</strong> designs tight, high-framerate 3D sports experiences for
+            mobile and web—focused on responsive input, authentic court feel, and clean play without clutter.
+          </p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#games">Explore Flagship Title</a>
+            <a class="btn btn-ghost" href="./inbox.json">Live Patch Feed</a>
+          </div>
+        </div>
+
+        <div class="poster-stage">
+          <div class="poster" id="studioPoster" aria-label="Interactive 3D showcase for RALLIVOX: 3D Badminton">
+            <div class="poster-top">
+              <span>FLAGSHIP RELEASE</span>
+              <span class="poster-tag">ANDROID · WEB</span>
+            </div>
+
+            <div class="court-visual" aria-hidden="true">
+              <div class="iso-court"></div>
+              <div class="court-net"></div>
+              <svg class="shuttle-crest" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 76 L26 20 L40 16 L50 67 Z" fill="#f3f3ef" opacity="0.92"/>
+                <path d="M50 76 L74 20 L60 16 L50 67 Z" fill="#f3f3ef" opacity="0.92"/>
+                <path d="M50 76 L41 14 L59 14 Z" fill="#ffffff"/>
+                <line x1="31" y1="32" x2="69" y2="32" stroke="#10a372" stroke-width="3.5"/>
+                <line x1="39" y1="50" x2="61" y2="50" stroke="#e2b54a" stroke-width="2.5"/>
+                <circle cx="50" cy="76" r="10.5" fill="#e2b54a" stroke="#0b0e11" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="poster-foot">
+              <div>
+                <div class="poster-title">RALLIVOX: 3D Badminton</div>
+                <div class="poster-sub">Rallivox Games · 60 FPS Court Engine</div>
+              </div>
+              <div class="poster-index">01</div>
+            </div>
+          </div>
+          <div class="poster-caption">Tilt card with mouse or touch</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="band" id="games">
+    <div class="container">
+      <div class="section-meta">
+        <div>
+          <div class="kicker">Studio Catalog</div>
+          <h2>Released &amp; In Development</h2>
+        </div>
+        <div class="kicker">Updated Dec 2026</div>
+      </div>
+
+      <article class="release-row">
+        <div class="rel-num">01</div>
+        <div>
+          <div class="rel-badge">Flagship Release · Active Development</div>
+          <h3 class="rel-title">RALLIVOX: 3D Badminton</h3>
+          <p class="rel-desc">
+            Competitive 3D badminton engineered for crisp timing and smooth rallies across mid-range and
+            flagship phones. Climb the 5-stage World Tour, tune Grip, Strings, and Tension with live 3D color
+            customization, unlock pro athletes, and sync your save optionally with Facebook Login.
+          </p>
+        </div>
+        <ul class="spec-list">
+          <li><span>Platform</span><span>Android &amp; Web</span></li>
+          <li><span>Target Frame</span><span>60 FPS Real-Time</span></li>
+          <li><span>Progression</span><span>World Tour · 5 Stages</span></li>
+          <li><span>Save Mode</span><span>Guest + Cloud Sync</span></li>
+          <li><span>Live Feed</span><span><a href="./inbox.json">inbox.json</a></span></li>
+        </ul>
+      </article>
+
+      <article class="release-row">
+        <div class="rel-num">02</div>
+        <div>
+          <div class="rel-badge">Upcoming · Concept Phase</div>
+          <h3 class="rel-title">Next Rallivox Sports Title</h3>
+          <p class="rel-desc">
+            Our studio roadmap expands beyond the badminton court with new real-time competitive sports
+            prototypes. Official announcements and patch updates publish first through our studio channels.
+          </p>
+        </div>
+        <ul class="spec-list">
+          <li><span>Status</span><span>Pre-Production</span></li>
+          <li><span>Focus</span><span>3D Mobile Sports</span></li>
+          <li><span>Updates</span><span><a href="mailto:contact.rallivoxgames@gmail.com">Studio Inquiries</a></span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="studio">
+    <div class="container">
+      <div class="section-meta">
+        <div>
+          <div class="kicker">How We Build</div>
+          <h2>Studio Principles</h2>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <strong>Frame-rate first</strong>
+          <p>Sports games live on timing. Every mesh, shader, and UI transition is tuned around stable 60 FPS input response on real hardware.</p>
+        </div>
+        <div class="principle">
+          <strong>Fair, clear progression</strong>
+          <p>Racket tuning, gear stats, and stage balance are built to feel tangible on court—every upgrade changes how the rally plays.</p>
+        </div>
+        <div class="principle">
+          <strong>Transparent player privacy</strong>
+          <p>Play instantly as Guest with zero mandatory sign-in, or opt into cloud save with clear policies and one-step data deletion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="resources">
+    <div class="container">
+      <div class="section-meta">
+        <div>
+          <div class="kicker">Official Documentation</div>
+          <h2>Policies, Data Controls &amp; Live Feed</h2>
+        </div>
+      </div>
+      <div class="link-index">
+        <a class="link-item" href="./privacy-policy.html">
+          <strong>Privacy Policy</strong>
+          <span>Covers Guest play, optional Facebook Login, Firebase cloud saves, Google AdMob, and age 13+ rules.</span>
+          <span class="link-arrow">Read →</span>
+        </a>
+        <a class="link-item" href="./data-deletion.html">
+          <strong>Data Deletion Instructions</strong>
+          <span>Permanent account and cloud save deletion steps compliant with Meta and Google Play requirements.</span>
+          <span class="link-arrow">Open →</span>
+        </a>
+        <a class="link-item" href="./terms.html">
+          <strong>Terms of Service</strong>
+          <span>Fair play standards, virtual item terms, account responsibilities, and studio disclaimers.</span>
+          <span class="link-arrow">View →</span>
+        </a>
+        <a class="link-item" href="./inbox.json">
+          <strong>Live Inbox Feed (JSON)</strong>
+          <span>Public read-only endpoint powering real-time in-game announcements, events, and patch notes.</span>
+          <span class="link-arrow">Inspect →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="contact-row">
+      <div>
+        <div class="kicker">Studio Contact</div>
+        <h2>Support, Press &amp; Partnerships</h2>
+      </div>
+      <a class="contact-mail" href="mailto:contact.rallivoxgames@gmail.com?subject=Rallivox%20Games%20Inquiry">
+        contact.rallivoxgames@gmail.com
+      </a>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 RALLIVOX GAMES. ALL RIGHTS RESERVED.</div>
+      <nav aria-label="Footer navigation">
+        <a href="./privacy-policy.html">Privacy</a>
+        <a href="./data-deletion.html">Data Deletion</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./inbox.json">Inbox Feed</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+      var poster = document.getElementById('studioPoster');
+      if (!poster) return;
+      poster.addEventListener('pointermove', function (e) {
+        var r = poster.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        poster.style.transform = 'rotateX(' + (-y * 14).toFixed(1) + 'deg) rotateY(' + (x * 16).toFixed(1) + 'deg)';
+      });
+      poster.addEventListener('pointerleave', function () {
+        poster.style.transform = 'rotateX(4deg) rotateY(-6deg)';
+      });
+    })();
+  </script>
+</body>
+</html>

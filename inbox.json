@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "messages": [
+    {
+      "id": "live_event_winter_open_2026",
+      "category": "event",
+      "title": "Winter Open Championship is Live!",
+      "dateLabel": "LIVE EVENT",
+      "versionTag": "v1.0.2",
+      "body": "Climb World Tour Stage 1–5 to unlock bonus coins, gems, and upgraded racket tension tiers. Tune your Grip, Strings, and Colors in Shop → Rackets before your next finals match!",
+      "highlight": "Complete Stage 5 Finals to prove you're the #1 seed."
+    },
+    {
+      "id": "update_racket_tuning_v1",
+      "category": "bugfix",
+      "title": "Patch Notes · Pro Rackets & Smooth Performance",
+      "dateLabel": "LATEST PATCH",
+      "versionTag": "v1.0.2",
+      "body": "• Instant cached 3D switching in Pro Roster & My Gear.\n• Distinct colors across all Tops & Bottoms plus Socks/Acc cleanup.\n• Fixed Shop → Rackets Tune & Colors scrolling and Pro Roster card spacing."
+    }
+  ]
+}
